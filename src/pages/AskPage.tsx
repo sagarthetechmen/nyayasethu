@@ -67,6 +67,7 @@ const AskPage = () => {
   const [category, setCategory] = useState("Criminal Law");
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState<LegalResponse | null>(null);
+  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,10 +76,32 @@ const AskPage = () => {
     setIsLoading(true);
     setResponse(null);
 
-    // Simulate AI processing delay
-    await new Promise((r) => setTimeout(r, 2000));
-    setResponse(getMockResponse(query, category));
-    setIsLoading(false);
+    try {
+      const { data, error } = await supabase.functions.invoke("legal-guidance", {
+        body: { query, category },
+      });
+
+      if (error) throw error;
+
+      if (data?.error) {
+        toast({
+          title: "Error",
+          description: data.error,
+          variant: "destructive",
+        });
+      } else {
+        setResponse(data as LegalResponse);
+      }
+    } catch (err: any) {
+      console.error("Error:", err);
+      toast({
+        title: "Something went wrong",
+        description: err.message || "Failed to get legal guidance. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
