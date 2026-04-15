@@ -11,6 +11,8 @@ import {
   Info,
   Phone,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const categories = [
   "Criminal Law",
@@ -31,37 +33,6 @@ interface LegalResponse {
   risks: string[];
   lawyerAdvice: string;
 }
-
-// Mock AI response for MVP demo
-const getMockResponse = (query: string, category: string): LegalResponse => ({
-  summary: `Based on your query regarding "${query.slice(0, 60)}..." under ${category}, here is a structured legal analysis.`,
-  laws: [
-    "Indian Penal Code (IPC), 1860 — relevant sections based on the nature of the issue",
-    "Code of Criminal Procedure (CrPC), 1973 — procedural requirements",
-    "The Constitution of India — Fundamental Rights under Part III",
-    `Specific ${category} statutes and amendments applicable to your case`,
-  ],
-  explanation:
-    "Your situation involves multiple legal considerations under Indian law. The applicable statutes provide specific rights and remedies. The first step is understanding the jurisdictional aspects and limitation periods that may apply. Indian courts have established precedents in similar matters that could be relevant to your case.",
-  actions: [
-    "Document all relevant evidence, communications, and transactions",
-    "File a formal complaint with the appropriate authority within the limitation period",
-    "Send a legal notice to the concerned party via registered post",
-    "Consider mediation or alternative dispute resolution before litigation",
-    "Consult with a qualified advocate specializing in this area of law",
-  ],
-  risks: [
-    "Delay in action may result in the expiry of the limitation period",
-    "Insufficient documentation may weaken your legal position",
-    "Verbal agreements without witnesses may be difficult to enforce",
-    "Court proceedings can be lengthy and may involve significant costs",
-  ],
-  lawyerAdvice:
-    "Given the complexity of your situation, it is strongly recommended to consult a qualified lawyer who specializes in " +
-    category +
-    ". They can provide personalized advice, represent you in legal proceedings, and ensure your rights are fully protected under Indian law.",
-});
-
 const ResponseCard = ({
   icon: Icon,
   title,
@@ -96,6 +67,7 @@ const AskPage = () => {
   const [category, setCategory] = useState("Criminal Law");
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState<LegalResponse | null>(null);
+  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,10 +76,32 @@ const AskPage = () => {
     setIsLoading(true);
     setResponse(null);
 
-    // Simulate AI processing delay
-    await new Promise((r) => setTimeout(r, 2000));
-    setResponse(getMockResponse(query, category));
-    setIsLoading(false);
+    try {
+      const { data, error } = await supabase.functions.invoke("legal-guidance", {
+        body: { query, category },
+      });
+
+      if (error) throw error;
+
+      if (data?.error) {
+        toast({
+          title: "Error",
+          description: data.error,
+          variant: "destructive",
+        });
+      } else {
+        setResponse(data as LegalResponse);
+      }
+    } catch (err: any) {
+      console.error("Error:", err);
+      toast({
+        title: "Something went wrong",
+        description: err.message || "Failed to get legal guidance. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
