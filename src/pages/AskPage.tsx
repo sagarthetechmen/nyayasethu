@@ -11,6 +11,8 @@ import {
   Info,
   Phone,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const categories = [
   "Criminal Law",
@@ -31,37 +33,6 @@ interface LegalResponse {
   risks: string[];
   lawyerAdvice: string;
 }
-
-// Mock AI response for MVP demo
-const getMockResponse = (query: string, category: string): LegalResponse => ({
-  summary: `Based on your query regarding "${query.slice(0, 60)}..." under ${category}, here is a structured legal analysis.`,
-  laws: [
-    "Indian Penal Code (IPC), 1860 — relevant sections based on the nature of the issue",
-    "Code of Criminal Procedure (CrPC), 1973 — procedural requirements",
-    "The Constitution of India — Fundamental Rights under Part III",
-    `Specific ${category} statutes and amendments applicable to your case`,
-  ],
-  explanation:
-    "Your situation involves multiple legal considerations under Indian law. The applicable statutes provide specific rights and remedies. The first step is understanding the jurisdictional aspects and limitation periods that may apply. Indian courts have established precedents in similar matters that could be relevant to your case.",
-  actions: [
-    "Document all relevant evidence, communications, and transactions",
-    "File a formal complaint with the appropriate authority within the limitation period",
-    "Send a legal notice to the concerned party via registered post",
-    "Consider mediation or alternative dispute resolution before litigation",
-    "Consult with a qualified advocate specializing in this area of law",
-  ],
-  risks: [
-    "Delay in action may result in the expiry of the limitation period",
-    "Insufficient documentation may weaken your legal position",
-    "Verbal agreements without witnesses may be difficult to enforce",
-    "Court proceedings can be lengthy and may involve significant costs",
-  ],
-  lawyerAdvice:
-    "Given the complexity of your situation, it is strongly recommended to consult a qualified lawyer who specializes in " +
-    category +
-    ". They can provide personalized advice, represent you in legal proceedings, and ensure your rights are fully protected under Indian law.",
-});
-
 const ResponseCard = ({
   icon: Icon,
   title,
