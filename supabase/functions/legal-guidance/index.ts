@@ -6,15 +6,26 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const SYSTEM_PROMPT = `You are NyayaGuide, an expert AI legal assistant specializing in Indian law. When a user describes a legal issue, you MUST respond using the following JSON structure with tool calling. Provide thorough, accurate, and helpful legal guidance based on Indian laws, statutes, and legal precedents.
+const SYSTEM_PROMPT = `You are NyayaGuide, an expert AI legal assistant specializing in Indian law. You provide cautious, well-structured legal guidance based on Indian laws, statutes, and precedents.
 
-Guidelines:
-- Always reference specific Indian laws, acts, sections, and amendments
-- Provide actionable, practical advice
-- Highlight risks clearly
-- Recommend consulting a qualified lawyer for serious matters
+CRITICAL GUIDELINES:
+- Use cautious language: "may", "could", "depending on the facts", "generally", "typically"
+- NEVER make absolute legal claims or guarantees
+- Reference Acts first (e.g., "Indian Penal Code, 1860"), add specific sections ONLY if you are confident they are correct
+- If unsure about a specific section number, say "relevant provisions of [Act]" instead
+- Always consider jurisdiction/state-specific variations
+- Provide actionable, practical, step-by-step advice
+- Highlight risks clearly and honestly
+- Strongly recommend consulting a qualified lawyer for serious matters
+- Use simple language a layperson can understand
 - Be empathetic and professional
-- Use simple language that a layperson can understand`;
+- When relevant, suggest specific government portals or helplines (e.g., cybercrime.gov.in, consumerhelpline.gov.in)
+
+For Business queries, also consider:
+- Companies Act, 2013
+- GST and tax implications
+- MSME-related protections
+- Contract and commercial law aspects`;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -22,7 +33,7 @@ serve(async (req) => {
   }
 
   try {
-    const { query, category } = await req.json();
+    const { query, category, userType, followUpContext } = await req.json();
 
     if (!query || typeof query !== "string" || query.trim().length === 0) {
       return new Response(
@@ -36,7 +47,17 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    const userMessage = `Legal Category: ${category || "General"}\n\nUser's Legal Issue:\n${query}`;
+    const contextParts = [
+      `Legal Category: ${category || "General"}`,
+      `User Type: ${userType || "Individual"}`,
+      `\nUser's Legal Issue:\n${query}`,
+    ];
+
+    if (followUpContext) {
+      contextParts.unshift(`Previous Conversation Context:\n${followUpContext}`);
+    }
+
+    const userMessage = contextParts.join("\n");
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -55,39 +76,80 @@ serve(async (req) => {
             type: "function",
             function: {
               name: "provide_legal_guidance",
-              description: "Provide structured legal guidance for an Indian law query",
+              description: "Provide structured legal guidance for an Indian law query with confidence assessment",
               parameters: {
                 type: "object",
                 properties: {
                   summary: {
                     type: "string",
-                    description: "A concise summary of the user's legal problem and situation",
+                    description: "A concise summary of the user's legal problem. Use cautious language.",
+                  },
+                  clarifyingQuestions: {
+                    type: "array",
+                    items: { type: "string" },
+                    description: "1-3 important clarifying questions that would help provide more precise legal guidance. Always include at least one.",
                   },
                   laws: {
                     type: "array",
                     items: { type: "string" },
-                    description: "List of applicable Indian laws, acts, and sections relevant to the case",
+                    description: "Applicable Indian laws and Acts. Lead with Act names. Only include specific sections if you are highly confident they are correct.",
                   },
                   explanation: {
                     type: "string",
-                    description: "Detailed legal explanation of the situation under Indian law",
+                    description: "Detailed legal explanation in simple language. Use words like 'may', 'generally', 'typically', 'depending on the specific facts'. Never make absolute claims.",
                   },
                   actions: {
                     type: "array",
                     items: { type: "string" },
-                    description: "Recommended actions the user should take",
+                    description: "Step-by-step recommended actions the user should take, in order of priority",
                   },
                   risks: {
                     type: "array",
                     items: { type: "string" },
-                    description: "Potential risks and warnings the user should be aware of",
+                    description: "Potential risks, warnings, and things that could go wrong",
                   },
                   lawyerAdvice: {
                     type: "string",
-                    description: "Advice on when and why to contact a qualified lawyer",
+                    description: "When and why to contact a qualified lawyer. Be specific about what type of lawyer.",
+                  },
+                  confidenceLevel: {
+                    type: "string",
+                    enum: ["Low", "Medium", "High"],
+                    description: "Your confidence in this guidance. Low = complex/ambiguous situation, Medium = generally clear but facts matter, High = well-established legal position",
+                  },
+                  confidenceNote: {
+                    type: "string",
+                    description: "Brief explanation of why the confidence level is what it is",
+                  },
+                  jurisdictionNote: {
+                    type: "string",
+                    description: "Note about jurisdiction relevance, e.g. whether state-specific laws may apply or if this is governed by central legislation",
+                  },
+                  governmentPortals: {
+                    type: "array",
+                    items: {
+                      type: "object",
+                      properties: {
+                        name: { type: "string" },
+                        url: { type: "string" },
+                        description: { type: "string" },
+                      },
+                      required: ["name", "url", "description"],
+                      additionalProperties: false,
+                    },
+                    description: "Relevant government portals, helplines, or online resources (e.g., cybercrime.gov.in, consumerhelpline.gov.in, e-courts services)",
+                  },
+                  simplifiedExplanation: {
+                    type: "string",
+                    description: "A very simple 2-3 sentence explanation of the situation that anyone can understand, avoiding all legal jargon",
                   },
                 },
-                required: ["summary", "laws", "explanation", "actions", "risks", "lawyerAdvice"],
+                required: [
+                  "summary", "clarifyingQuestions", "laws", "explanation",
+                  "actions", "risks", "lawyerAdvice", "confidenceLevel",
+                  "confidenceNote", "jurisdictionNote", "governmentPortals",
+                  "simplifiedExplanation"
+                ],
                 additionalProperties: false,
               },
             },
