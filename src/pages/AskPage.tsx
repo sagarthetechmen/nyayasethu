@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import ResponseCard from "@/components/ask/ResponseCard";
 import ConfidenceBadge from "@/components/ask/ConfidenceBadge";
 import PremiumCTAs from "@/components/ask/PremiumCTAs";
+import { useAuth } from "@/hooks/useAuth";
 
 const categories = [
   "Criminal Law", "Civil Law", "Property", "Family", "Business",
@@ -47,6 +48,7 @@ const AskPage = () => {
   const [showSimple, setShowSimple] = useState(false);
   const [conversationHistory, setConversationHistory] = useState<string[]>([]);
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,6 +77,17 @@ const AskPage = () => {
           ...prev,
           `Q: ${query}\nA: ${data.summary}`,
         ]);
+
+        // Save to history if user is signed in
+        if (user) {
+          await supabase.from("query_history").insert({
+            user_id: user.id,
+            question: query,
+            category,
+            user_type: userType,
+            response: data,
+          });
+        }
       }
     } catch (err: any) {
       console.error("Error:", err);
