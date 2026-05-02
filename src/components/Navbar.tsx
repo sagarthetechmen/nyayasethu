@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "Ask Question", path: "/ask" },
+  { label: "Notice Generator", path: "/notice" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
 ];
