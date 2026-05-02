@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { FileText, Phone, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useNavigate } from "react-router-dom";
 
 const PremiumCTAs = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const handleClick = (feature: string) => {
     toast({
@@ -21,11 +23,11 @@ const PremiumCTAs = () => {
         <Button
           variant="hero"
           size="sm"
-          onClick={() => handleClick("Legal Notice Generator")}
+          onClick={() => navigate("/notice")}
           className="text-xs"
         >
           <FileText className="h-4 w-4" />
-          📄 Generate Legal Notice (₹99)
+          📄 Generate Legal Notice
         </Button>
         <Button
           variant="hero-outline"
