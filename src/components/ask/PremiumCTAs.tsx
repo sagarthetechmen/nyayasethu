@@ -1,18 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { FileText, Phone, Sparkles } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 
 const PremiumCTAs = () => {
-  const { toast } = useToast();
   const navigate = useNavigate();
-
-  const handleClick = (feature: string) => {
-    toast({
-      title: "Coming Soon!",
-      description: `${feature} will be available soon. We're working on it!`,
-    });
-  };
 
   return (
     <div className="p-5 rounded-xl border border-accent/20 bg-gradient-to-r from-accent/5 to-transparent">
@@ -32,7 +23,7 @@ const PremiumCTAs = () => {
         <Button
           variant="hero-outline"
           size="sm"
-          onClick={() => handleClick("Talk to a Lawyer")}
+          onClick={() => navigate("/lawyer")}
           className="text-xs"
         >
           <Phone className="h-4 w-4" />
@@ -41,7 +32,7 @@ const PremiumCTAs = () => {
         <Button
           variant="hero-outline"
           size="sm"
-          onClick={() => handleClick("Detailed Premium Answer")}
+          onClick={() => navigate("/pricing")}
           className="text-xs"
         >
           <Sparkles className="h-4 w-4" />
