@@ -270,7 +270,8 @@ const NoticePage = () => {
                     <Copy className="h-4 w-4" /> Copy
                   </Button>
                   <Button variant="hero" size="sm" onClick={handleDownloadPdf}>
-                    <Download className="h-4 w-4" /> Download PDF
+                    <Download className="h-4 w-4" />
+                    {unlocked ? "Download PDF" : payLoading ? "Processing..." : "Unlock PDF (₹99)"}
                   </Button>
                 </div>
               </div>
