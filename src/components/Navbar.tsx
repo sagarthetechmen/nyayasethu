@@ -26,13 +26,13 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2">
-            <Scale className="h-7 w-7 text-accent" />
-            <span className="text-xl font-serif font-bold text-foreground">
-              Nyaya<span className="text-gold-gradient">Guide</span>
+          <Link to="/" className="flex items-center gap-2.5">
+            <span className="block h-7 w-1 bg-accent" />
+            <span className="text-xl font-serif font-bold tracking-tight text-foreground uppercase">
+              NyayaGuide
             </span>
           </Link>
 
