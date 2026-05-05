@@ -47,6 +47,8 @@ const AskPage = () => {
   const [response, setResponse] = useState<LegalResponse | null>(null);
   const [showSimple, setShowSimple] = useState(false);
   const [conversationHistory, setConversationHistory] = useState<string[]>([]);
+  const [clarifyingAnswers, setClarifyingAnswers] = useState<string[]>([]);
+  const [isSubmittingAnswers, setIsSubmittingAnswers] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
 
@@ -73,6 +75,9 @@ const AskPage = () => {
         toast({ title: "Error", description: data.error, variant: "destructive" });
       } else {
         setResponse(data as LegalResponse);
+        setClarifyingAnswers(
+          Array((data as LegalResponse).clarifyingQuestions?.length || 0).fill("")
+        );
         setConversationHistory((prev) => [
           ...prev,
           `Q: ${query}\nA: ${data.summary}`,
@@ -105,6 +110,65 @@ const AskPage = () => {
     setResponse(null);
     setQuery("");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSubmitClarifications = async () => {
+    if (!response) return;
+    const qa = response.clarifyingQuestions
+      .map((q, i) => `Q: ${q}\nA: ${clarifyingAnswers[i]?.trim() || "(no answer)"}`)
+      .join("\n\n");
+    const hasAny = clarifyingAnswers.some((a) => a?.trim());
+    if (!hasAny) {
+      toast({
+        title: "Please answer at least one question",
+        description: "Provide answers so we can refine the guidance.",
+      });
+      return;
+    }
+
+    setIsSubmittingAnswers(true);
+    const refinedQuery = `Here are answers to your clarifying questions. Please refine your guidance based on these specifics:\n\n${qa}`;
+    const followUpContext = [
+      ...conversationHistory,
+      `Original question: ${query}`,
+    ].join("\n---\n");
+
+    try {
+      const { data, error } = await supabase.functions.invoke("legal-guidance", {
+        body: { query: refinedQuery, category, userType, followUpContext },
+      });
+      if (error) throw error;
+      if (data?.error) {
+        toast({ title: "Error", description: data.error, variant: "destructive" });
+      } else {
+        setResponse(data as LegalResponse);
+        setClarifyingAnswers(
+          Array((data as LegalResponse).clarifyingQuestions?.length || 0).fill("")
+        );
+        setConversationHistory((prev) => [
+          ...prev,
+          `Clarifications:\n${qa}\nRefined summary: ${data.summary}`,
+        ]);
+        if (user) {
+          await supabase.from("query_history").insert({
+            user_id: user.id,
+            question: refinedQuery,
+            category,
+            user_type: userType,
+            response: data,
+          });
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    } catch (err: any) {
+      toast({
+        title: "Something went wrong",
+        description: err.message || "Failed to refine guidance.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmittingAnswers(false);
+    }
   };
 
   return (
@@ -243,15 +307,44 @@ const AskPage = () => {
               {/* Clarifying Questions */}
               {response.clarifyingQuestions?.length > 0 && (
                 <ResponseCard icon={HelpCircle} title="Clarifying Questions" variant="accent">
-                  <p className="text-xs mb-2 opacity-70">Answering these as a follow-up would help provide more precise guidance:</p>
-                  <ul className="space-y-1.5">
+                  <p className="text-xs mb-3 opacity-70">
+                    Answer these to get more precise guidance:
+                  </p>
+                  <div className="space-y-3">
                     {response.clarifyingQuestions.map((q, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-accent font-bold mt-0.5">{i + 1}.</span>
-                        {q}
-                      </li>
+                      <div key={i} className="space-y-1.5">
+                        <div className="flex items-start gap-2 text-foreground">
+                          <span className="text-accent font-bold mt-0.5">{i + 1}.</span>
+                          <span>{q}</span>
+                        </div>
+                        <textarea
+                          value={clarifyingAnswers[i] || ""}
+                          onChange={(e) => {
+                            const next = [...clarifyingAnswers];
+                            next[i] = e.target.value;
+                            setClarifyingAnswers(next);
+                          }}
+                          placeholder="Your answer..."
+                          rows={2}
+                          className="w-full px-3 py-2 rounded-lg border border-input bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none placeholder:text-muted-foreground/60"
+                        />
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+                  <div className="mt-4">
+                    <Button
+                      variant="hero"
+                      size="sm"
+                      onClick={handleSubmitClarifications}
+                      disabled={isSubmittingAnswers}
+                    >
+                      {isSubmittingAnswers ? (
+                        <><Loader2 className="h-4 w-4 animate-spin" /> Refining...</>
+                      ) : (
+                        <><Send className="h-4 w-4" /> Submit Answers & Refine</>
+                      )}
+                    </Button>
+                  </div>
                 </ResponseCard>
               )}
 
