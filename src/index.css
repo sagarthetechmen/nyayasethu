@@ -6,40 +6,40 @@
 
 @layer base {
   :root {
-    --background: 220 25% 97%;
-    --foreground: 220 40% 13%;
+    --background: 36 25% 97%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 40% 13%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 40% 13%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 220 60% 20%;
-    --primary-foreground: 45 80% 95%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 36 25% 97%;
 
-    --secondary: 220 30% 92%;
-    --secondary-foreground: 220 40% 13%;
+    --secondary: 36 15% 92%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 220 20% 94%;
-    --muted-foreground: 220 15% 50%;
+    --muted: 36 15% 94%;
+    --muted-foreground: 222 15% 40%;
 
-    --accent: 42 78% 55%;
-    --accent-foreground: 220 60% 12%;
+    --accent: 35 38% 53%;
+    --accent-foreground: 222 47% 11%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 42 78% 55%;
+    --border: 222 20% 88%;
+    --input: 222 15% 88%;
+    --ring: 35 38% 53%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
-    --hero-gradient: linear-gradient(135deg, hsl(220 60% 12%) 0%, hsl(220 50% 22%) 50%, hsl(225 45% 30%) 100%);
+    --hero-gradient: linear-gradient(135deg, hsl(222 47% 9%) 0%, hsl(222 47% 14%) 100%);
     --glass-bg: hsla(0, 0%, 100%, 0.7);
     --glass-border: hsla(0, 0%, 100%, 0.3);
-    --gold-gradient: linear-gradient(135deg, hsl(42, 78%, 55%) 0%, hsl(38, 85%, 65%) 100%);
+    --gold-gradient: linear-gradient(135deg, hsl(35, 45%, 48%) 0%, hsl(35, 38%, 58%) 100%);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
