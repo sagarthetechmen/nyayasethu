@@ -2,15 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import {
-  Shield,
-  BookOpen,
-  MessageSquare,
-  Zap,
-  Scale,
-  Users,
-  Star,
-  ArrowRight,
-  CheckCircle2,
+  Shield, BookOpen, MessageSquare, Zap, Users, Star, ArrowRight, Scale,
 } from "lucide-react";
 
 const features = [
@@ -70,71 +62,108 @@ const testimonials = [
 const HomePage = () => (
   <Layout>
     {/* Hero */}
-    <section className="hero-gradient relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full blur-[120px]" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/50 rounded-full blur-[150px]" />
-      </div>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6 text-sm text-primary-foreground/80">
-            <Scale className="h-4 w-4 text-accent" />
-            AI-Powered Legal Assistance for India
+    <section className="bg-background pt-24 pb-20 md:pt-32 md:pb-28">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:gap-16 lg:grid-cols-12 items-center">
+        <div className="lg:col-span-7">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-px w-10 bg-accent" />
+            <span className="text-[11px] font-bold tracking-[0.25em] text-accent uppercase">
+              Empowering Indian Jurisprudence
+            </span>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6">
-            Get Instant Legal{" "}
-            <span className="text-gold-gradient">Guidance</span> in India
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.05] text-foreground tracking-tight">
+            Precision Intelligence for the{" "}
+            <span className="italic text-accent">Modern Advocate.</span>
           </h1>
-          <p className="text-lg sm:text-xl text-primary-foreground/70 mb-10 max-w-2xl mx-auto leading-relaxed">
-            AI-powered legal assistance for citizens and businesses. Understand your rights, applicable laws, and recommended actions — all in simple language.
+          <p className="mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground">
+            AI-driven legal guidance built for the Indian Penal Code, BNS, and High Court precedents. Accelerate research, automate drafting, and gain strategic insight in seconds.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Link to="/ask">
-              <Button variant="hero" size="xl" className="w-full sm:w-auto">
-                Ask Your Legal Question
-                <ArrowRight className="h-5 w-5" />
+              <Button variant="hero" size="lg" className="w-full sm:w-auto">
+                Start Free Consultation
               </Button>
             </Link>
             <Link to="/about">
-              <Button variant="hero-outline" size="xl" className="w-full sm:w-auto">
-                Learn More
+              <Button variant="hero-outline" size="lg" className="w-full sm:w-auto">
+                View Platform
               </Button>
             </Link>
           </div>
-          <div className="flex flex-wrap justify-center gap-6 mt-12 text-sm text-primary-foreground/60">
-            {["Free to use", "Covers all Indian laws", "Private & secure"].map((t) => (
-              <span key={t} className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-accent" />
-                {t}
-              </span>
-            ))}
+          <div className="mt-12 flex items-center gap-4">
+            <div className="flex -space-x-2">
+              {[0,1,2].map(i => (
+                <div key={i} className="h-9 w-9 rounded-full border-2 border-background bg-muted flex items-center justify-center text-[10px] font-bold text-muted-foreground">
+                  {["PS","RK","AP"][i]}
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Trusted by <span className="text-foreground font-semibold">5,000+ users</span> across Delhi, Mumbai & Bengaluru
+            </p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 relative">
+          <div className="relative aspect-[4/5] bg-primary overflow-hidden">
+            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--accent)/0.4),transparent_60%)]" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Scale className="h-32 w-32 text-accent/30" strokeWidth={1} />
+            </div>
+            <div className="absolute -bottom-5 -left-5 sm:-bottom-6 sm:-left-6 bg-accent p-6 sm:p-8 text-accent-foreground shadow-xl">
+              <p className="font-serif text-3xl sm:text-4xl font-bold leading-none">99.4%</p>
+              <p className="mt-2 text-[10px] font-bold tracking-[0.2em] uppercase">Research Accuracy</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    {/* Features */}
-    <section className="py-20 md:py-28 bg-background">
+    {/* Trust strip */}
+    <section className="border-y border-border py-8 bg-muted/40">
+      <div className="container mx-auto px-4">
+        <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-muted-foreground text-center mb-5">
+          Aligned with India's leading legal frameworks
+        </p>
+        <div className="flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm font-semibold text-foreground/70">
+          <span>IPC / BNS</span>
+          <span>CrPC / BNSS</span>
+          <span>CPC</span>
+          <span>Consumer Protection Act</span>
+          <span>Companies Act, 2013</span>
+          <span>IT Act, 2000</span>
+        </div>
+      </div>
+    </section>
+
+    {/* Features — dark navy */}
+    <section className="bg-primary text-primary-foreground py-20 md:py-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Why Choose <span className="text-gold-gradient">NyayaGuide</span>?
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            India's most comprehensive AI legal guidance platform, designed to make law accessible.
+        <div className="mb-14 md:flex md:items-end md:justify-between border-b border-primary-foreground/10 pb-10 gap-12">
+          <div className="max-w-xl">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-10 bg-accent" />
+              <span className="text-[11px] font-bold tracking-[0.25em] text-accent uppercase">Capabilities</span>
+            </div>
+            <h2 className="font-serif text-3xl md:text-4xl leading-tight">
+              Advanced capabilities for <span className="italic text-accent">strategic advantage.</span>
+            </h2>
+          </div>
+          <p className="mt-4 md:mt-0 max-w-xs text-sm leading-relaxed text-primary-foreground/60">
+            Our AI is informed by decades of Indian judicial history to provide context-aware legal guidance.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-6 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <div
               key={f.title}
-              className="group p-6 rounded-xl bg-card border border-border hover:border-accent/30 hover:shadow-lg transition-all duration-300"
+              className="group border border-primary-foreground/10 p-7 transition-colors hover:border-accent"
             >
-              <div className="h-12 w-12 rounded-lg gold-gradient flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <f.icon className="h-6 w-6 text-accent-foreground" />
+              <div className="mb-6 h-11 w-11 bg-accent/10 flex items-center justify-center">
+                <f.icon className="h-5 w-5 text-accent" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2 font-sans">{f.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+              <h3 className="mb-3 font-serif text-xl">{f.title}</h3>
+              <p className="text-sm leading-relaxed text-primary-foreground/55">{f.desc}</p>
             </div>
           ))}
         </div>
@@ -142,24 +171,27 @@ const HomePage = () => (
     </section>
 
     {/* How it works */}
-    <section className="py-20 md:py-28 bg-muted/50">
+    <section className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">How It Works</h2>
-          <p className="text-muted-foreground">Three simple steps to legal clarity</p>
+        <div className="text-center mb-16 max-w-2xl mx-auto">
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-accent" />
+            <span className="text-[11px] font-bold tracking-[0.25em] text-accent uppercase">Process</span>
+          </div>
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground tracking-tight">
+            Three steps to <span className="italic text-accent">legal clarity.</span>
+          </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {[
-            { step: "1", title: "Describe Your Issue", desc: "Type your legal question or describe your situation in your own words." },
-            { step: "2", title: "AI Analyzes", desc: "Our AI reviews your query against Indian legal frameworks and precedents." },
-            { step: "3", title: "Get Guidance", desc: "Receive a structured response with applicable laws, actions, and recommendations." },
+            { step: "01", title: "Describe Your Issue", desc: "Type your legal question or describe your situation in your own words." },
+            { step: "02", title: "AI Analyzes", desc: "Our AI reviews your query against Indian legal frameworks and precedents." },
+            { step: "03", title: "Get Guidance", desc: "Receive structured guidance with applicable laws, actions, and recommendations." },
           ].map((s) => (
-            <div key={s.step} className="text-center">
-              <div className="h-16 w-16 rounded-full gold-gradient flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-accent-foreground font-sans">
-                {s.step}
-              </div>
+            <div key={s.step} className="border-t border-border pt-6">
+              <p className="font-serif text-3xl text-accent mb-4">{s.step}</p>
               <h3 className="text-lg font-semibold text-foreground mb-2 font-sans">{s.title}</h3>
-              <p className="text-sm text-muted-foreground">{s.desc}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
@@ -167,26 +199,29 @@ const HomePage = () => (
     </section>
 
     {/* Testimonials */}
-    <section className="py-20 md:py-28 bg-background">
+    <section className="py-20 md:py-28 bg-muted/40 border-y border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Trusted by <span className="text-gold-gradient">Thousands</span>
+        <div className="text-center mb-14">
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-accent" />
+            <span className="text-[11px] font-bold tracking-[0.25em] text-accent uppercase">Testimonials</span>
+          </div>
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground tracking-tight">
+            Trusted across <span className="italic text-accent">India.</span>
           </h2>
-          <p className="text-muted-foreground">See what our users say about NyayaGuide</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((t) => (
-            <div key={t.name} className="p-6 rounded-xl bg-card border border-border">
+            <div key={t.name} className="p-7 bg-card border border-border">
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: t.stars }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-accent text-accent" />
+                  <Star key={i} className="h-3.5 w-3.5 fill-accent text-accent" />
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mb-4 leading-relaxed italic">"{t.text}"</p>
-              <div>
+              <p className="text-sm text-foreground/80 mb-6 leading-relaxed">"{t.text}"</p>
+              <div className="border-t border-border pt-4">
                 <p className="font-semibold text-foreground text-sm font-sans">{t.name}</p>
-                <p className="text-xs text-muted-foreground">{t.role}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{t.role}</p>
               </div>
             </div>
           ))}
@@ -195,18 +230,18 @@ const HomePage = () => (
     </section>
 
     {/* CTA */}
-    <section className="hero-gradient py-20">
-      <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">
-          Ready to Get Legal Clarity?
+    <section className="bg-primary text-primary-foreground py-20">
+      <div className="container mx-auto px-4 text-center max-w-2xl">
+        <h2 className="font-serif text-3xl md:text-4xl mb-5 leading-tight">
+          Ready for <span className="italic text-accent">legal clarity?</span>
         </h2>
-        <p className="text-primary-foreground/70 mb-8 max-w-lg mx-auto">
-          Ask your legal question now and get AI-powered guidance based on Indian laws.
+        <p className="text-primary-foreground/60 mb-10 leading-relaxed">
+          Ask your legal question now and receive AI-powered guidance grounded in Indian law.
         </p>
         <Link to="/ask">
-          <Button variant="hero" size="xl">
-            Ask Your Question Now
-            <ArrowRight className="h-5 w-5" />
+          <Button variant="hero" size="lg">
+            Ask Your Question
+            <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
       </div>
