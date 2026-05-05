@@ -348,22 +348,7 @@ const AskPage = () => {
                 </ResponseCard>
               )}
 
-              <ResponseCard icon={Scale} title="Applicable Laws (India)" variant="info">
-                <ul className="space-y-1.5">
-                  {response.laws.map((l, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-accent mt-0.5">§</span>
-                      {l}
-                    </li>
-                  ))}
-                </ul>
-              </ResponseCard>
-
-              <ResponseCard icon={Info} title="Legal Explanation">
-                <p>{response.explanation}</p>
-              </ResponseCard>
-
-              <ResponseCard icon={CheckCircle2} title="Recommended Actions" variant="success">
+              <ResponseCard icon={CheckCircle2} title="What You Should Do (Step-by-Step)" variant="success">
                 <ul className="space-y-1.5">
                   {response.actions.map((a, i) => (
                     <li key={i} className="flex items-start gap-2">
@@ -383,6 +368,21 @@ const AskPage = () => {
                     </li>
                   ))}
                 </ul>
+              </ResponseCard>
+
+              <ResponseCard icon={Scale} title="Applicable Laws (India)" variant="info">
+                <ul className="space-y-1.5">
+                  {response.laws.map((l, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-accent mt-0.5">§</span>
+                      {l}
+                    </li>
+                  ))}
+                </ul>
+              </ResponseCard>
+
+              <ResponseCard icon={Info} title="Legal Explanation (In Detail)">
+                <p>{response.explanation}</p>
               </ResponseCard>
 
               <ResponseCard icon={Phone} title="When to Contact a Lawyer">
