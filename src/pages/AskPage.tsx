@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Layout from "@/components/Layout";
+import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import {
   Send, Loader2, FileText, Scale, AlertTriangle, CheckCircle2,
@@ -173,6 +174,41 @@ const AskPage = () => {
 
   return (
     <Layout>
+      <SEO
+        title="Ask a Legal Question — Free AI Legal Advice India | NyayaGuide"
+        description="Ask any legal question and get instant AI-powered guidance based on Indian laws — IPC, BNS, CrPC, property, family, consumer, labour, and cyber law."
+        canonical="https://nyayaguide.in/ask"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "Is NyayaGuide's legal guidance free?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. NyayaGuide provides free AI-powered legal guidance on Indian laws for both individuals and businesses.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Which Indian laws does NyayaGuide cover?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "NyayaGuide covers IPC, BNS, CrPC, CPC, Hindu Marriage Act, Consumer Protection Act, IT Act, labour laws and more across criminal, civil, property, family, business, consumer and cyber law.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Does AI guidance replace a lawyer?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "No. NyayaGuide offers structured legal information for awareness. For court representation or formal advice, consult a licensed Indian advocate.",
+              },
+            },
+          ],
+        }}
+      />
       <section className="py-12 md:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="text-center mb-10">

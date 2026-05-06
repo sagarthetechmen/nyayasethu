@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
+import SEO from "@/components/SEO";
 import {
   Shield, BookOpen, MessageSquare, Zap, Users, Star, ArrowRight, Scale,
 } from "lucide-react";
@@ -61,6 +62,40 @@ const testimonials = [
 
 const HomePage = () => (
   <Layout>
+    <SEO
+      title="NyayaGuide — AI Legal Guidance for India | IPC, BNS, CrPC"
+      description="Free AI-powered legal guidance on Indian law. Get instant analysis on IPC, BNS, CrPC, property, family, consumer & cyber law for citizens and businesses."
+      canonical="https://nyayaguide.in/"
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "LegalService",
+          name: "NyayaGuide",
+          description: "AI-powered legal guidance platform for Indian citizens and businesses covering IPC, BNS, CrPC, civil, property, family, consumer, labour and cyber law.",
+          url: "https://nyayaguide.in",
+          areaServed: "IN",
+          serviceType: "Legal Information",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "NyayaGuide",
+          url: "https://nyayaguide.in",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://nyayaguide.in/ask?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "NyayaGuide",
+          url: "https://nyayaguide.in",
+          logo: "https://nyayaguide.in/favicon.ico",
+        },
+      ]}
+    />
     {/* Hero */}
     <section className="bg-background pt-24 pb-20 md:pt-32 md:pb-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:gap-16 lg:grid-cols-12 items-center">
