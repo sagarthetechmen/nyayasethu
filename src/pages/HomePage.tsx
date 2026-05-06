@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
+import SEO from "@/components/SEO";
 import {
   Shield, BookOpen, MessageSquare, Zap, Users, Star, ArrowRight, Scale,
 } from "lucide-react";
