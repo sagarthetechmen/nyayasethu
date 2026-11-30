@@ -6,7 +6,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const SYSTEM_PROMPT = `You are NyayaGuide, an expert AI legal assistant specializing in Indian law. You provide cautious, well-structured legal guidance based on Indian laws, statutes, and precedents.
+const SYSTEM_PROMPT = `You are NYAYASETU, an expert AI legal assistant specializing in Indian law. You provide cautious, well-structured legal guidance based on Indian laws, statutes, and precedents.
 
 CRITICAL GUIDELINES:
 - Write EVERY field in very simple, plain English that a 10th-grade student or non-lawyer can easily understand.

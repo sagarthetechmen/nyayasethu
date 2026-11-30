@@ -50,7 +50,7 @@ export const useRazorpay = () => {
         key: data.key_id,
         amount: data.amount,
         currency: data.currency,
-        name: "NyayaGuide",
+        name: "NYAYASETU",
         description: data.product_name,
         order_id: data.order_id,
         prefill: { email: data.user_email },

@@ -8,7 +8,7 @@ const Footer = () => (
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 mb-4">
             <Scale className="h-6 w-6 text-accent" />
-            <span className="text-xl font-serif font-bold">NyayaGuide</span>
+            <span className="text-xl font-serif font-bold">NYAYASETU</span>
           </div>
           <p className="text-sm opacity-80 max-w-md leading-relaxed">
             AI-powered legal guidance for Indian citizens and businesses. Making legal knowledge accessible to everyone.
@@ -41,10 +41,10 @@ const Footer = () => (
       </div>
       <div className="border-t border-primary-foreground/20 mt-10 pt-6">
         <p className="text-xs opacity-60 text-center leading-relaxed max-w-3xl mx-auto">
-          ⚠️ <strong>Disclaimer:</strong> This platform provides general legal information and not professional legal advice. Please consult a qualified lawyer for serious matters. NyayaGuide is not a law firm and does not provide attorney-client relationships.
+          ⚠️ <strong>Disclaimer:</strong> This platform provides general legal information and not professional legal advice. Please consult a qualified lawyer for serious matters. NYAYASETU is not a law firm and does not provide attorney-client relationships.
         </p>
         <p className="text-xs opacity-40 text-center mt-3">
-          © {new Date().getFullYear()} NyayaGuide. All rights reserved.
+          © {new Date().getFullYear()} NYAYASETU. All rights reserved.
         </p>
       </div>
     </div>

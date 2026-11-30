@@ -7,7 +7,7 @@ const AboutPage = () => (
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
         <div className="text-center mb-12">
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            About <span className="text-gold-gradient">NyayaGuide</span>
+            About <span className="text-gold-gradient">NYAYASETU</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Making legal knowledge accessible to every Indian citizen through the power of artificial intelligence.

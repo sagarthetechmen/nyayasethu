@@ -175,7 +175,7 @@ const AskPage = () => {
   return (
     <Layout>
       <SEO
-        title="Ask a Legal Question — Free AI Legal Advice India | NyayaGuide"
+        title="Ask a Legal Question — Free AI Legal Advice India | NYAYASETU"
         description="Ask any legal question and get instant AI-powered guidance based on Indian laws — IPC, BNS, CrPC, property, family, consumer, labour, and cyber law."
         canonical="https://nyayaguide.in/ask"
         jsonLd={{
@@ -184,18 +184,18 @@ const AskPage = () => {
           mainEntity: [
             {
               "@type": "Question",
-              name: "Is NyayaGuide's legal guidance free?",
+              name: "Is NYAYASETU's legal guidance free?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Yes. NyayaGuide provides free AI-powered legal guidance on Indian laws for both individuals and businesses.",
+                text: "Yes. NYAYASETU provides free AI-powered legal guidance on Indian laws for both individuals and businesses.",
               },
             },
             {
               "@type": "Question",
-              name: "Which Indian laws does NyayaGuide cover?",
+              name: "Which Indian laws does NYAYASETU cover?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "NyayaGuide covers IPC, BNS, CrPC, CPC, Hindu Marriage Act, Consumer Protection Act, IT Act, labour laws and more across criminal, civil, property, family, business, consumer and cyber law.",
+                text: "NYAYASETU covers IPC, BNS, CrPC, CPC, Hindu Marriage Act, Consumer Protection Act, IT Act, labour laws and more across criminal, civil, property, family, business, consumer and cyber law.",
               },
             },
             {
@@ -203,7 +203,7 @@ const AskPage = () => {
               name: "Does AI guidance replace a lawyer?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "No. NyayaGuide offers structured legal information for awareness. For court representation or formal advice, consult a licensed Indian advocate.",
+                text: "No. NYAYASETU offers structured legal information for awareness. For court representation or formal advice, consult a licensed Indian advocate.",
               },
             },
           ],

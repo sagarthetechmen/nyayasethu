@@ -143,7 +143,7 @@ const PricingPage = () => {
           </div>
 
           <p className="text-center text-xs text-muted-foreground mt-10 max-w-xl mx-auto">
-            All payments are securely processed by Razorpay. NyayaGuide is not a law firm; AI outputs are informational drafts and should be reviewed by a qualified advocate.
+            All payments are securely processed by Razorpay. NYAYASETU is not a law firm; AI outputs are informational drafts and should be reviewed by a qualified advocate.
           </p>
         </div>
       </section>

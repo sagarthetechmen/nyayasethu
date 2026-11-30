@@ -32,7 +32,7 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-2.5">
             <span className="block h-7 w-1 bg-accent" />
             <span className="text-xl font-serif font-bold tracking-tight text-foreground uppercase">
-              NyayaGuide
+              NYAYASETU
             </span>
           </Link>
 

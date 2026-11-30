@@ -94,7 +94,7 @@ const AuthPage = () => {
           <Link to="/" className="flex items-center justify-center gap-2 mb-6">
             <Scale className="h-8 w-8 text-accent" />
             <span className="text-2xl font-serif font-bold">
-              Nyaya<span className="text-gold-gradient">Guide</span>
+              NYAYASETU
             </span>
           </Link>
 
@@ -181,7 +181,7 @@ const AuthPage = () => {
           </Button>
 
           <p className="text-xs text-muted-foreground text-center mt-6">
-            By continuing, you agree to NyayaGuide's Terms. This is not legal advice.
+            By continuing, you agree to NYAYASETU's Terms. This is not legal advice.
           </p>
         </div>
       </div>

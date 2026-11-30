@@ -43,13 +43,13 @@ const testimonials = [
   {
     name: "Priya Sharma",
     role: "Small Business Owner, Delhi",
-    text: "NyayaGuide helped me understand the GST compliance requirements for my boutique. The explanations were clear and actionable!",
+    text: "NYAYASETU helped me understand the GST compliance requirements for my boutique. The explanations were clear and actionable!",
     stars: 5,
   },
   {
     name: "Rajesh Kumar",
     role: "IT Professional, Bangalore",
-    text: "I had a property dispute and didn't know where to start. NyayaGuide gave me a complete breakdown of applicable laws and next steps.",
+    text: "I had a property dispute and didn't know where to start. NYAYASETU gave me a complete breakdown of applicable laws and next steps.",
     stars: 5,
   },
   {
@@ -63,14 +63,14 @@ const testimonials = [
 const HomePage = () => (
   <Layout>
     <SEO
-      title="NyayaGuide — AI Legal Guidance for India | IPC, BNS, CrPC"
+      title="NYAYASETU — AI Legal Guidance for India | IPC, BNS, CrPC"
       description="Free AI-powered legal guidance on Indian law. Get instant analysis on IPC, BNS, CrPC, property, family, consumer & cyber law for citizens and businesses."
       canonical="https://nyayaguide.in/"
       jsonLd={[
         {
           "@context": "https://schema.org",
           "@type": "LegalService",
-          name: "NyayaGuide",
+          name: "NYAYASETU",
           description: "AI-powered legal guidance platform for Indian citizens and businesses covering IPC, BNS, CrPC, civil, property, family, consumer, labour and cyber law.",
           url: "https://nyayaguide.in",
           areaServed: "IN",
@@ -79,7 +79,7 @@ const HomePage = () => (
         {
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "NyayaGuide",
+          name: "NYAYASETU",
           url: "https://nyayaguide.in",
           potentialAction: {
             "@type": "SearchAction",
@@ -90,7 +90,7 @@ const HomePage = () => (
         {
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "NyayaGuide",
+          name: "NYAYASETU",
           url: "https://nyayaguide.in",
           logo: "https://nyayaguide.in/favicon.ico",
         },
