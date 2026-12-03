@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
+import courthousePhoto from "@/assets/nyayasetu-courthouse.jpg.asset.json";
 import {
   Shield, BookOpen, MessageSquare, Zap, Users, Star, ArrowRight, Scale,
 } from "lucide-react";
@@ -97,8 +98,14 @@ const HomePage = () => (
       ]}
     />
     {/* Hero */}
-    <section className="bg-background pt-24 pb-20 md:pt-32 md:pb-28">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:gap-16 lg:grid-cols-12 items-center">
+    <section className="relative bg-background pt-24 pb-20 md:pt-32 md:pb-28">
+      <img
+        src={courthousePhoto.url}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 lg:hidden"
+      />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:gap-16 lg:grid-cols-12 items-center">
         <div className="lg:col-span-7">
           <div className="mb-6 flex items-center gap-3">
             <span className="h-px w-10 bg-accent" />
@@ -141,6 +148,12 @@ const HomePage = () => (
 
         <div className="lg:col-span-5 relative">
           <div className="relative aspect-[4/5] bg-primary overflow-hidden">
+            <img
+              src={courthousePhoto.url}
+              alt="Indian High Court building with the national flag"
+              className="absolute inset-0 h-full w-full object-cover opacity-70"
+            />
+            <div className="absolute inset-0 bg-primary/45" />
             <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_20%,hsl(var(--accent)/0.4),transparent_60%)]" />
             <div className="absolute inset-0 flex items-center justify-center">
               <Scale className="h-32 w-32 text-accent/30" strokeWidth={1} />
