@@ -10,7 +10,6 @@ import ContactPage from "./pages/ContactPage";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import NoticePage from "./pages/NoticePage";
-import PricingPage from "./pages/PricingPage";
 import LawyerBookingPage from "./pages/LawyerBookingPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./hooks/useAuth";
@@ -32,7 +31,6 @@ const App = () => (
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/notice" element={<NoticePage />} />
-            <Route path="/pricing" element={<PricingPage />} />
             <Route path="/lawyer" element={<LawyerBookingPage />} />
             <Route
               path="/dashboard"

@@ -9,9 +9,6 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { useRazorpay } from "@/hooks/useRazorpay";
-import { useAuth } from "@/hooks/useAuth";
-import { useNavigate } from "react-router-dom";
 
 const noticeTypes = [
   "General Legal Notice",
@@ -30,10 +27,6 @@ const NoticePage = () => {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [noticeText, setNoticeText] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
-  const { pay, loading: payLoading } = useRazorpay();
-  const { user } = useAuth();
-  const navigate = useNavigate();
 
   const [form, setForm] = useState({
     noticeType: noticeTypes[0],
@@ -80,25 +73,7 @@ const NoticePage = () => {
     toast({ title: "Copied!", description: "Notice copied to clipboard." });
   };
 
-  const handleDownloadPdf = () => {
-    if (!unlocked) {
-      if (!user) {
-        toast({ title: "Sign in required", description: "Create a free account to unlock the PDF." });
-        navigate("/auth");
-        return;
-      }
-      pay({
-        sku: "notice_pdf",
-        metadata: { notice_type: form.noticeType },
-        onSuccess: () => {
-          setUnlocked(true);
-          setTimeout(() => downloadPdfNow(), 200);
-        },
-      });
-      return;
-    }
-    downloadPdfNow();
-  };
+  const handleDownloadPdf = () => downloadPdfNow();
 
   const downloadPdfNow = () => {
     const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -146,7 +121,6 @@ const NoticePage = () => {
 
   const handleReset = () => {
     setNoticeText("");
-    setUnlocked(false);
     setForm({
       noticeType: noticeTypes[0],
       senderName: "",
@@ -271,7 +245,7 @@ const NoticePage = () => {
                   </Button>
                   <Button variant="hero" size="sm" onClick={handleDownloadPdf}>
                     <Download className="h-4 w-4" />
-                    {unlocked ? "Download PDF" : payLoading ? "Processing..." : "Unlock PDF (₹99)"}
+                    Download PDF
                   </Button>
                 </div>
               </div>

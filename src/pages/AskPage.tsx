@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import ResponseCard from "@/components/ask/ResponseCard";
 import ConfidenceBadge from "@/components/ask/ConfidenceBadge";
-import PremiumCTAs from "@/components/ask/PremiumCTAs";
+import NextStepActions from "@/components/ask/NextStepActions";
 import { useAuth } from "@/hooks/useAuth";
 
 const categories = [
@@ -449,8 +449,7 @@ const AskPage = () => {
                 </ResponseCard>
               )}
 
-              {/* Premium CTAs */}
-              <PremiumCTAs />
+              <NextStepActions />
 
               {/* Follow-up button */}
               <div className="flex justify-center pt-4">
