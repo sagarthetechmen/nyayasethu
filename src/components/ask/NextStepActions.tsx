@@ -12,7 +12,7 @@ const NextStepActions = () => {
       <div className="flex flex-col sm:flex-row gap-2">
         <Button variant="hero" size="sm" onClick={() => navigate("/notice")} className="text-xs">
           <FileText className="h-4 w-4" />
-          Generate Legal Notice
+          Draft a Formal Letter
         </Button>
         <Button variant="hero-outline" size="sm" onClick={() => navigate("/lawyer")} className="text-xs">
           <Phone className="h-4 w-4" />

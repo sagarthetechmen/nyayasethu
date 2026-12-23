@@ -10,72 +10,92 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
-const noticeTypes = [
-  "General Legal Notice",
-  "Notice for Recovery of Money",
-  "Notice to Landlord (Security Deposit)",
-  "Notice to Tenant (Eviction / Arrears)",
-  "Consumer Complaint Notice",
-  "Cheque Bounce Notice (S.138 NI Act)",
-  "Defamation Notice",
-  "Breach of Contract Notice",
-  "Employment / Salary Dues Notice",
-  "Cease and Desist Notice",
+const letterTypes = [
+  "Payment Reminder Letters",
+  "Complaint Letters",
+  "Request Letters",
+  "Response Letters",
+  "Employment-related Communication",
+  "Rental and Property Communication",
+  "Consumer Grievance Letters",
+  "General Formal Letters",
 ];
+
+const disclaimer =
+  "Disclaimer: NYAYASETU is an AI-powered formal letter drafting assistant for informational and communication purposes only. It does not provide legal advice, legal representation, or professional legal services. Generated letters are drafts and are not official legal notices or guaranteed to be legally valid or enforceable. Users should independently verify the content and consult a qualified legal professional when necessary.";
 
 const NoticePage = () => {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [noticeText, setNoticeText] = useState("");
+  const [letterText, setLetterText] = useState("");
+  const [requestMessage, setRequestMessage] = useState("");
 
   const [form, setForm] = useState({
-    noticeType: noticeTypes[0],
+    letterType: letterTypes[0],
     senderName: "",
     senderAddress: "",
     recipientName: "",
     recipientAddress: "",
-    facts: "",
-    demand: "",
-    responseDays: 15,
+    subject: "",
+    purpose: "",
+    description: "",
   });
 
   const update = (k: keyof typeof form, v: string | number) =>
     setForm((prev) => ({ ...prev, [k]: v }));
 
-  const handleGenerate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.senderName || !form.recipientName || !form.facts || !form.demand) {
-      toast({ title: "Missing details", description: "Please fill all required fields.", variant: "destructive" });
+  const generateLetter = async () => {
+    if (
+      !form.senderName.trim() ||
+      !form.recipientName.trim() ||
+      !form.subject.trim() ||
+      !form.purpose.trim() ||
+      !form.description.trim()
+    ) {
+      toast({ title: "Missing details", description: "Please complete all required fields.", variant: "destructive" });
       return;
     }
+
     setIsLoading(true);
-    setNoticeText("");
+    setRequestMessage("");
     try {
       const { data, error } = await supabase.functions.invoke("generate-notice", { body: form });
       if (error) throw error;
       if (data?.error) {
-        toast({ title: "Error", description: data.error, variant: "destructive" });
+        setLetterText("");
+        setRequestMessage(data.error);
       } else {
-        setNoticeText(data.noticeText);
-        setTimeout(() => {
-          document.getElementById("notice-preview")?.scrollIntoView({ behavior: "smooth" });
-        }, 100);
+        setLetterText(data.letterText);
+        requestAnimationFrame(() => {
+          document.getElementById("letter-preview")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
       }
-    } catch (err: any) {
-      toast({ title: "Failed to generate", description: err.message || "Try again.", variant: "destructive" });
+    } catch {
+      toast({
+        title: "Could not create the letter",
+        description: "Your details are still here. Please try again shortly.",
+        variant: "destructive",
+      });
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(noticeText);
-    toast({ title: "Copied!", description: "Notice copied to clipboard." });
+  const handleGenerate = (e: React.FormEvent) => {
+    e.preventDefault();
+    void generateLetter();
   };
 
-  const handleDownloadPdf = () => downloadPdfNow();
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(`AI-Generated Draft\n\n${letterText}`);
+      toast({ title: "Copied", description: "The draft letter was copied." });
+    } catch {
+      toast({ title: "Could not copy", description: "Please select and copy the draft text manually.", variant: "destructive" });
+    }
+  };
 
-  const downloadPdfNow = () => {
+  const handleDownloadPdf = () => {
     const doc = new jsPDF({ unit: "pt", format: "a4" });
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -83,14 +103,18 @@ const NoticePage = () => {
     const maxWidth = pageWidth - margin * 2;
 
     doc.setFont("times", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(130, 103, 42);
+    doc.text("AI-GENERATED DRAFT", pageWidth / 2, margin, { align: "center" });
     doc.setFontSize(16);
-    doc.text("LEGAL NOTICE", pageWidth / 2, margin, { align: "center" });
+    doc.setTextColor(30, 40, 55);
+    doc.text("FORMAL LETTER", pageWidth / 2, margin + 25, { align: "center" });
 
     doc.setFont("times", "normal");
     doc.setFontSize(11);
-    const lines = doc.splitTextToSize(noticeText, maxWidth);
+    const lines = doc.splitTextToSize(letterText, maxWidth);
 
-    let y = margin + 30;
+    let y = margin + 55;
     const lineHeight = 15;
     for (const line of lines) {
       if (y > pageHeight - margin) {
@@ -101,35 +125,41 @@ const NoticePage = () => {
       y += lineHeight;
     }
 
-    // Footer disclaimer
-    if (y > pageHeight - margin - 40) {
+    doc.setFontSize(9);
+    const disclaimerLines = doc.splitTextToSize(disclaimer, maxWidth);
+    const disclaimerHeight = 20 + disclaimerLines.length * 12;
+    if (y + disclaimerHeight > pageHeight - margin) {
       doc.addPage();
       y = margin;
     }
-    doc.setFontSize(8);
-    doc.setTextColor(120);
-    doc.text(
-      "Disclaimer: This notice was AI-generated by NYAYASETU and is intended as a draft only. Please review with a qualified advocate before sending.",
-      margin,
-      pageHeight - margin / 2,
-      { maxWidth }
-    );
+    y += 14;
+    doc.setDrawColor(210, 210, 210);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 16;
+    doc.setFont("times", "bold");
+    doc.setTextColor(85, 85, 85);
+    doc.text("DISCLAIMER", margin, y);
+    y += 13;
+    doc.setFont("times", "normal");
+    doc.setFontSize(9);
+    doc.text(disclaimerLines, margin, y, { lineHeightFactor: 1.25 });
 
-    const safeName = form.noticeType.replace(/[^a-z0-9]+/gi, "_").toLowerCase();
-    doc.save(`legal_notice_${safeName}.pdf`);
+    const safeName = form.letterType.replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+    doc.save(`formal_letter_${safeName}.pdf`);
   };
 
   const handleReset = () => {
-    setNoticeText("");
+    setLetterText("");
+    setRequestMessage("");
     setForm({
-      noticeType: noticeTypes[0],
+      letterType: letterTypes[0],
       senderName: "",
       senderAddress: "",
       recipientName: "",
       recipientAddress: "",
-      facts: "",
-      demand: "",
-      responseDays: 15,
+      subject: "",
+      purpose: "",
+      description: "",
     });
   };
 
@@ -139,107 +169,103 @@ const NoticePage = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium mb-3">
-              <Sparkles className="h-3.5 w-3.5" /> AI-Powered Drafting
+              <Sparkles className="h-3.5 w-3.5" /> AI-Powered Writing Assistant
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
-              Legal <span className="text-gold-gradient">Notice Generator</span>
+              AI <span className="text-gold-gradient">Formal Letter Generator</span>
             </h1>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              Provide the facts and we'll draft a formal legal notice you can review, copy, or download as a PDF.
+              Create a clear, professional communication draft for everyday personal and business needs.
             </p>
           </div>
 
           <form onSubmit={handleGenerate} className="space-y-5 mb-10 p-5 sm:p-6 rounded-2xl border border-border bg-card">
+            <div className="flex items-start gap-3 p-4 rounded-lg border border-accent/30 bg-accent/5 text-xs sm:text-sm text-muted-foreground leading-relaxed" role="note">
+              <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
+              <span>{disclaimer}</span>
+            </div>
+
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Notice Type *</label>
+              <label htmlFor="letter-type" className="block text-sm font-medium text-foreground mb-2">Type of Letter *</label>
               <select
-                value={form.noticeType}
-                onChange={(e) => update("noticeType", e.target.value)}
+                id="letter-type"
+                value={form.letterType}
+                onChange={(e) => update("letterType", e.target.value)}
                 className="w-full h-11 px-4 rounded-lg border border-input bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
               >
-                {noticeTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+                {letterTypes.map((type) => <option key={type} value={type}>{type}</option>)}
               </select>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Sender Name *</label>
-                <Input value={form.senderName} onChange={(e) => update("senderName", e.target.value)} placeholder="Your full name" required />
+                <label htmlFor="sender-name" className="block text-sm font-medium text-foreground mb-2">Your Name *</label>
+                <Input id="sender-name" value={form.senderName} onChange={(e) => update("senderName", e.target.value)} placeholder="Your full name" required />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Sender Address</label>
-                <Input value={form.senderAddress} onChange={(e) => update("senderAddress", e.target.value)} placeholder="City, State" />
+                <label htmlFor="sender-address" className="block text-sm font-medium text-foreground mb-2">Your Address (optional)</label>
+                <Input id="sender-address" value={form.senderAddress} onChange={(e) => update("senderAddress", e.target.value)} placeholder="City, State" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Recipient Name *</label>
-                <Input value={form.recipientName} onChange={(e) => update("recipientName", e.target.value)} placeholder="Person or company" required />
+                <label htmlFor="recipient-name" className="block text-sm font-medium text-foreground mb-2">Recipient Name *</label>
+                <Input id="recipient-name" value={form.recipientName} onChange={(e) => update("recipientName", e.target.value)} placeholder="Person or organisation" required />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Recipient Address</label>
-                <Input value={form.recipientAddress} onChange={(e) => update("recipientAddress", e.target.value)} placeholder="City, State" />
+                <label htmlFor="recipient-address" className="block text-sm font-medium text-foreground mb-2">Recipient Address (optional)</label>
+                <Input id="recipient-address" value={form.recipientAddress} onChange={(e) => update("recipientAddress", e.target.value)} placeholder="City, State" />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Facts of the Matter *</label>
-              <Textarea
-                value={form.facts}
-                onChange={(e) => update("facts", e.target.value)}
-                rows={5}
-                placeholder="Describe what happened. Include dates, amounts, agreements, and any prior communication."
-                required
-              />
+              <label htmlFor="letter-subject" className="block text-sm font-medium text-foreground mb-2">Subject *</label>
+              <Input id="letter-subject" value={form.subject} onChange={(e) => update("subject", e.target.value)} placeholder="A short subject for your letter" required />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Demand / Relief Sought *</label>
+              <label htmlFor="letter-purpose" className="block text-sm font-medium text-foreground mb-2">Purpose of the Letter *</label>
+              <Input id="letter-purpose" value={form.purpose} onChange={(e) => update("purpose", e.target.value)} placeholder="What would you like this letter to communicate?" required />
+            </div>
+
+            <div>
+              <label htmlFor="letter-description" className="block text-sm font-medium text-foreground mb-2">Details to Include *</label>
               <Textarea
-                value={form.demand}
-                onChange={(e) => update("demand", e.target.value)}
-                rows={3}
-                placeholder="e.g., Refund of ₹50,000 security deposit with interest within 15 days"
+                id="letter-description"
+                value={form.description}
+                onChange={(e) => update("description", e.target.value)}
+                rows={6}
+                placeholder="Share the relevant details, dates, and what you would like the reader to do. Avoid including information you do not want processed."
                 required
               />
             </div>
 
-            <div className="max-w-xs">
-              <label className="block text-sm font-medium text-foreground mb-2">Response Period (days)</label>
-              <Input
-                type="number"
-                min={7}
-                max={60}
-                value={form.responseDays}
-                onChange={(e) => update("responseDays", parseInt(e.target.value || "15", 10))}
-              />
-            </div>
+            {requestMessage && (
+              <div className="p-4 rounded-lg border border-accent/30 bg-accent/5 text-sm text-foreground leading-relaxed" role="alert">
+                {requestMessage}
+              </div>
+            )}
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Button type="submit" variant="hero" size="lg" disabled={isLoading} className="sm:w-auto">
-                {isLoading ? <><Loader2 className="h-5 w-5 animate-spin" /> Drafting...</> : <><FileText className="h-5 w-5" /> Generate Notice</>}
+                {isLoading ? <><Loader2 className="h-5 w-5 animate-spin" /> Drafting...</> : <><FileText className="h-5 w-5" /> Generate Letter</>}
               </Button>
-              {noticeText && (
-                <Button type="button" variant="hero-outline" size="lg" onClick={handleReset}>
-                  <RotateCcw className="h-4 w-4" /> Start Over
-                </Button>
-              )}
             </div>
           </form>
 
           {isLoading && (
             <div className="text-center py-16 animate-fade-in">
               <Loader2 className="h-12 w-12 animate-spin text-accent mx-auto mb-4" />
-              <p className="text-muted-foreground font-medium">Drafting your legal notice...</p>
-              <p className="text-sm text-muted-foreground/60 mt-1">Applying Indian legal conventions</p>
+              <p className="text-muted-foreground font-medium">Preparing your letter draft...</p>
+              <p className="text-sm text-muted-foreground/60 mt-1">Organising the details you provided</p>
             </div>
           )}
 
-          {noticeText && !isLoading && (
-            <div id="notice-preview" className="space-y-4 animate-fade-up">
+          {letterText && !isLoading && (
+            <div id="letter-preview" className="space-y-4 animate-fade-up scroll-mt-24">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-accent" /> Notice Preview
+                  <FileText className="h-5 w-5 text-accent" /> Letter Preview
                 </h2>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="hero-outline" size="sm" onClick={handleCopy}>
                     <Copy className="h-4 w-4" /> Copy
                   </Button>
@@ -247,18 +273,27 @@ const NoticePage = () => {
                     <Download className="h-4 w-4" />
                     Download PDF
                   </Button>
+                  <Button variant="hero-outline" size="sm" onClick={() => void generateLetter()} disabled={isLoading}>
+                    <RotateCcw className="h-4 w-4" /> Regenerate
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={handleReset}>
+                    Start Over
+                  </Button>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 rounded-xl border border-border bg-white text-gray-900 font-serif text-sm leading-relaxed whitespace-pre-wrap shadow-sm">
-                {noticeText}
+              <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                <div className="border-b border-border bg-secondary/60 px-5 py-3 text-center text-xs font-semibold tracking-widest text-accent">
+                  AI-GENERATED DRAFT
+                </div>
+                <div className="p-6 sm:p-8 text-gray-900 font-serif text-sm leading-relaxed whitespace-pre-wrap">
+                  {letterText}
+                </div>
               </div>
 
               <div className="flex items-start gap-2 p-4 rounded-lg border border-accent/30 bg-accent/5 text-xs text-muted-foreground">
                 <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
-                <span>
-                  This is an AI-generated draft for informational purposes. Please have a qualified advocate review and sign before sending. NYAYASETU is not a law firm and does not provide legal representation.
-                </span>
+                <span>{disclaimer}</span>
               </div>
             </div>
           )}
